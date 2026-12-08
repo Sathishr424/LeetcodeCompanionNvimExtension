@@ -25,6 +25,7 @@ async function waitForEditor(timeout = 10000) {
 
 (async () => {
   const editorType = await waitForEditor();
+  console.log(editorType)
 
   let code;
 
@@ -34,11 +35,18 @@ async function waitForEditor(timeout = 10000) {
     code = document.querySelector(".cm-content").cmView.view.state.doc.toString();
   }
 
+  const parameterCount = code.match(/(?<=\().*(?=\))/).split(',').length - 1;
+  const functionName = code.match(/def.*(?=\()/)[0].replace("def ", "")
+
   const name = document.querySelector(".text-title-large")?.textContent?.trim();
+  const testcases = [...document.querySelectorAll('div[role="textbox"].cm-content .cm-line')].map(line => line.textContent).join("\n");
 
   window.postMessage({
     source: "leetcode-extension",
     code,
     name,
+    functionName,
+    testcases,
+    parameterCount
   });
 })();
