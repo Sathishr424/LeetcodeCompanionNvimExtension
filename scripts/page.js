@@ -39,7 +39,13 @@ async function waitForEditor(timeout = 10000) {
   const functionName = code.match(/def.*(?=\()/)[0].replace("def ", "")
 
   const name = document.querySelector(".text-title-large")?.textContent?.trim();
-  const testcases = [...document.querySelectorAll('div[role="textbox"].cm-content .cm-line')].map(line => line.textContent).join("\n");
+  let testcases = "";
+  
+  if (editorType === "monaco") {
+    testcases = [...document.querySelectorAll('div[role="textbox"].cm-content .cm-line')].map(line => line.textContent).join("\n");
+  } else {
+    testcases = [...document.querySelectorAll('div[role="textbox"].cm-content')[1].querySelectorAll('.cm-line')].map(line => line.textContent).join("\n");
+  }
 
   window.postMessage({
     source: "leetcode-extension",
