@@ -35,7 +35,7 @@ async function waitForEditor(timeout = 10000) {
     code = document.querySelector(".cm-content").cmView.view.state.doc.toString();
   }
 
-  const parameterCount = code.match(/(?<=\().*(?=\))/).split(',').length - 1;
+  const parameterCount = code.match(/(?<=\().*(?=\))/)[0].split(',').length - 1;
   const functionName = code.match(/def.*(?=\()/)[0].replace("def ", "")
 
   const name = document.querySelector(".text-title-large")?.textContent?.trim();
